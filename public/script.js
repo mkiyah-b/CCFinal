@@ -14,7 +14,10 @@ let leaves = document.querySelectorAll('#leaf');
 let wind = document.querySelectorAll('.shakingTree');
 let weather;
 let weatherImg = document.querySelector('#weather');
+let weatherImg2 = document.querySelector('#weather2');
 let clock = document.querySelector('#clock');
+let sunlight = document.querySelector('#sunlight');
+let overlay = document.querySelector('#overlay');
 
 // get the weather in Lex
 async function getWeather() {
@@ -58,13 +61,17 @@ async function getWeather() {
             if (outCont.classList[0] != "day") {
                 outCont.classList.replace(outCont.classList[0], "day");
             }
+            sunlight.style.display = "none";
         }
         else {
             cat.src = "public/cat/sleeping.gif";
             stars.style.display = "block";
             if (outCont.classList[0] != "night") {
-                outCont.classList.replace(outCont.classList[0], "day");
+                outCont.classList.replace(outCont.classList[0], "night");
             }
+            sunlight.style.display = "none";
+            overlay.style.display = "flex";
+            overlay.style.mixBlendMode = "overlay";
         }
         time.textContent = tempTime + ":" + tempHour[1] + " " + amInd;
 
@@ -75,11 +82,13 @@ async function getWeather() {
             if (outCont.classList[0] != "sunrise") {
                 outCont.classList.replace(outCont.classList[0], "sunrise");
             }
+            sunlight.style.display = "flex";
         }
         else if ((Number(sunset) == tempHour[0]) && !am) {
             if (outCont.classList[0] != "sunset") {
                 outCont.classList.replace(outCont.classList[0], "sunset");
             }
+            sunlight.style.display = "flex";
         }
 
         setWind(data.current.wind_speed_10m);
@@ -147,25 +156,42 @@ function setWind(speed) {
 function weatherCode(code) {
     if (code == 0 || code == 1) {
         weather = "clear sky";
+        overlay.style.display = "none";
     }
     else if (code == 2) {
         weather = "partly cloudy";
         weatherImg.src = "public/weather/clouds.png";
+        weatherImg.style.mixBlendMode = "overlay";
+        overlay.style.display = "none";
     }
     else if (code == 3) {
         weather = "overcast";
+        overlay.style.opacity = "0.3";
+        overlay.style.display = "flex";
     }
-    else if (code == 51 || code == 61 || code == 80) {
+    else if ((code >= 51 && code <= 61) || code == 80) {
         weather = "drizzle";
+        overlay.style.opacity = "0.3";
+        overlay.style.display = "flex";
+        weatherImg.src = "public/weather/rain.gif";
     }
     else if (code == 51 || code == 63 || code == 81) {
         weather = "heavy rain";
+        overlay.style.opacity = "0.6";
+        overlay.style.display = "flex";
+        weatherImg.src = "public/weather/rain.gif";
+        weatherImg2.src = "public/weather/rain.gif";
     }
     else if (code >= 71 && code < 78) {
         weather = "snow";
+        weatherImg.src = "public/weather/snow.gif";
+        weatherImg2.src = "public/weather/rain.gif";
+
     }
     else if (code >= 95) {
         weather = "thunderstorm";
+        weatherImg.src = "public/weather/rain.gif";
+        weatherImg2.src = "public/weather/rain.gif";
     }
     // console.log(weather);
 }

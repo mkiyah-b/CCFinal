@@ -59,26 +59,38 @@ body {
     object-fit: contain;
     z-index: -1;
 }
+#grass {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    bottom: 0;
+    z-index: -1;
+}
 #clock {
     display: flex;
     position: absolute;
     width: 17%;
     height: 10%;
-    background-color: rgb(69, 90, 70);
+    background-color: rgb(42, 47, 42);
     bottom: 4%;
     left: 5%;
     justify-content: center;
     align-items: center;
+    box-shadow: -1px 5px 10px rgba(15, 21, 9, 0.7);
 }
 #words {
     width: 85%;
     height: 85%;
     background-color: rgb(108, 122, 116);
+    box-shadow: -5px 5px 5px rgba(33, 48, 19, 0.7);
+    border-radius: 5%;
 }
 #words p {
     color: white;
     height: 6%;
-    font-size: 75%;
+    font-size: 80%;
     font-family: 'Courier New', Courier, monospace;
     text-align: center;
 }
@@ -210,4 +222,50 @@ body {
     position: absolute;
     z-index: -1;
     width: 100%;
+}
+#weather2 {
+    display: flex;
+    position: absolute;
+    width: 100%;
+}
+
+#sunlight {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: soft-light;
+}
+
+#sunlight i:nth-child(1) {
+    display: block;
+    position: absolute;
+    width: 25%;
+    height: 7%;
+    background-color: rgb(255, 229, 85, 0.8);
+    bottom: 4vh;
+    left: 8%;
+    clip-path: polygon(0 100%, 50% 100%, 100% 0, 55% 0);
+}
+#sunlight i:nth-child(2) {
+    display: block;
+    position: absolute;
+    width: 20%;
+    height: 8%;
+    background-color: rgba(255, 229, 85, 0.8);
+    bottom: 3vh;
+    left: 27%;
+    clip-path: polygon(0 100%, 70% 100%, 100% 0, 55% 0);
+}
+
+#overlay {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(59, 55, 55);
+}
+
+.nightOverlay {
+    mix-blend-mode: overlay;
 }
