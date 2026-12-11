@@ -26,7 +26,7 @@ body {
     background: -webkit-linear-gradient(bottom, rgb(0, 0, 82), rgb(68, 0, 95));
 }
 .day {
-    background: -webkit-linear-gradient(bottom, skyblue, rgb(141, 141, 232));
+    background: -webkit-linear-gradient(top, skyblue, rgb(141, 141, 232));
 }
 .sunset {
     background: -webkit-linear-gradient(top, rgb(129, 126, 205), rgb(229, 185, 73), rgb(255, 89, 0));
