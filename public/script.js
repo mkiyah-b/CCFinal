@@ -6,7 +6,6 @@ let outCont = document.querySelector('#outsideCont');
 let cat = document.querySelector('#cat');
 let stars = document.querySelector('#stars');
 let stopShaking = true;
-// let test = document.querySelector('#test');
 let am = true;
 let amInd = "a.m.";
 let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
