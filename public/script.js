@@ -17,7 +17,7 @@ let weatherImg2 = document.querySelector('#weather2');
 let clock = document.querySelector('#clock');
 let sunlight = document.querySelector('#sunlight');
 let overlay = document.querySelector('#overlay');
-
+const FIFTEEN_MINUTES = 15 * 60 * 1000;
 // get the weather in Lex
 async function getWeather() {
     const weather = "https://api.open-meteo.com/v1/forecast?latitude=38.0498&longitude=-84.4586&daily=sunrise,sunset,moon_phase&current=temperature_2m,is_day,wind_speed_10m,precipitation,weather_code,snowfall,rain,showers&timezone=auto&forecast_days=1&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch";
@@ -203,7 +203,7 @@ clock.addEventListener('click', () => {
     })
 })
 
-
+const intervalWeather = setInterval(getWeather, FIFTEEN_MINUTES);
 
 // console.log(windowWidth.height);
 // outCont.style.width = (windowWidth.width - 100) + "px";
