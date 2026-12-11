@@ -370,3 +370,14 @@ body {
     filter: blur(2px);
     mix-blend-mode: hard-light;
 }
+#lights i:nth-child(7) {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: gold;
+    top: 75px;
+    left: 25%;
+    border-radius: 100%;
+    filter: blur(2px);
+    mix-blend-mode: hard-light;
+}
