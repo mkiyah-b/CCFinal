@@ -18,6 +18,8 @@ let clock = document.querySelector('#clock');
 let sunlight = document.querySelector('#sunlight');
 let overlay = document.querySelector('#overlay');
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
+let christmasTree = document.querySelector('#christmas');
+let lights = document.querySelector('#lights');
 // get the weather in Lex
 async function getWeather() {
     const weather = "https://api.open-meteo.com/v1/forecast?latitude=38.0498&longitude=-84.4586&daily=sunrise,sunset,moon_phase&current=temperature_2m,is_day,wind_speed_10m,precipitation,weather_code,snowfall,rain,showers&timezone=auto&forecast_days=1&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch";
@@ -71,6 +73,7 @@ async function getWeather() {
             sunlight.style.display = "none";
             overlay.style.display = "flex";
             overlay.style.mixBlendMode = "overlay";
+            lights.style.display = "flex";
         }
         time.textContent = tempTime + ":" + tempHour[1] + " " + amInd;
 
@@ -204,6 +207,15 @@ clock.addEventListener('click', () => {
 })
 
 const intervalWeather = setInterval(getWeather, FIFTEEN_MINUTES);
+christmasTree.addEventListener('click', () => {
+    if (lights.style.display == "flex") {
+        lights.style.display = "none";
+    }
+    else {
+        lights.style.display = "flex";
+    }
+})
+
 
 // console.log(windowWidth.height);
 // outCont.style.width = (windowWidth.width - 100) + "px";
