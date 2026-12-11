@@ -109,7 +109,6 @@ setTimeout(() => {
 const acl = new Accelerometer({ frequency: 60});
 acl.addEventListener("reading", () => {
     const acceleration = Math.sqrt(acl.x * acl.x + acl.y * acl.y + acl.z * acl.z);
-    // console.log(acceleration);
     if (acceleration > 15) {
         console.log('SHAKING');
         stopShaking = false;
@@ -195,7 +194,6 @@ function weatherCode(code) {
         weatherImg.src = "public/weather/rain.gif";
         weatherImg2.src = "public/weather/rain.gif";
     }
-    // console.log(weather);
 }
 
 clock.addEventListener('click', () => {
@@ -207,6 +205,7 @@ clock.addEventListener('click', () => {
 })
 
 const intervalWeather = setInterval(getWeather, FIFTEEN_MINUTES);
+
 christmasTree.addEventListener('click', () => {
     if (lights.style.display == "flex") {
         lights.style.display = "none";
@@ -215,11 +214,6 @@ christmasTree.addEventListener('click', () => {
         lights.style.display = "flex";
     }
 })
-
-
-// console.log(windowWidth.height);
-// outCont.style.width = (windowWidth.width - 100) + "px";
-// outCont.style.height = (windowWidth.height * 0.85) + "px";
 
 // https://open-meteo.com/en/docs?forecast_days=1&bounding_box=52.27,13.16,52.77,13.66&hourly=&timezone=auto&current=temperature_2m,is_day,wind_speed_10m,precipitation,cloud_cover,snowfall,rain,showers&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&latitude=38.0498&longitude=-84.4586&daily=sunrise,sunset,moon_phase
 // https://api.open-meteo.com/v1/forecast?latitude=38.0498&longitude=-84.4586&daily=sunrise,sunset,moon_phase&current=temperature_2m,is_day,wind_speed_10m,precipitation,cloud_cover,snowfall,rain,showers&timezone=auto&forecast_days=1&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch
