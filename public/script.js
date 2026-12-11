@@ -63,6 +63,9 @@ async function getWeather() {
                 outCont.classList.replace(outCont.classList[0], "day");
             }
             sunlight.style.display = "none";
+            setTimeout(() => {
+                cat.src = "public/cat/sitting.gif";
+            }, (1000))
         }
         else {
             cat.src = "public/cat/sleeping.gif";
@@ -98,12 +101,6 @@ async function getWeather() {
         console.error(e.message);
     }
 }
-
-setTimeout(() => {
-    if (am) {
-        cat.src = "public/cat/sitting.gif";
-    }
-}, (1000))
 
 //shake
 const acl = new Accelerometer({ frequency: 60});
