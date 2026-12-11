@@ -1,0 +1,213 @@
+body {
+    background-color: black;
+    margin: auto;
+    color: white;
+}
+#box {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+#windowBox {
+    display: flex;
+    position: relative;
+    width: fit-content;
+    height: 95%;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.night {
+    background: -webkit-linear-gradient(bottom, rgb(0, 0, 82), rgb(68, 0, 95));
+}
+.day {
+    background: -webkit-linear-gradient(bottom, skyblue, rgb(141, 141, 232));
+}
+.sunset {
+    background: -webkit-linear-gradient(top, rgb(129, 126, 205), rgb(229, 185, 73), rgb(255, 89, 0));
+}
+.sunrise {
+    background: -webkit-linear-gradient(top, rgb(223, 175, 225), rgb(189, 224, 247), rgb(239, 230, 173));
+}
+#outsideCont {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    height: 87%;
+    width: 85%;
+    inset: 0;
+    place-self: center;
+    z-index: -1;
+    overflow: hidden;
+}
+#window {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+#bigTree {
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    z-index: -1;
+}
+#clock {
+    display: flex;
+    position: absolute;
+    width: 17%;
+    height: 10%;
+    background-color: rgb(69, 90, 70);
+    bottom: 4%;
+    left: 5%;
+    justify-content: center;
+    align-items: center;
+}
+#words {
+    width: 85%;
+    height: 85%;
+    background-color: rgb(108, 122, 116);
+}
+#words p {
+    color: white;
+    height: 6%;
+    font-size: 75%;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+#cat {
+    position: absolute;
+    right: 10%;
+    bottom: 2vh;
+    display: block;
+    width: 23%;
+    height: auto;
+    object-fit: contain;
+}
+#front {
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+
+.leaf {
+    position: absolute;
+    height: 4%;
+    width: auto;
+    z-index: -1;
+}
+
+.shaking {
+    transform-origin: bottom var(--side);
+    animation: shake 0.5s linear infinite;
+}
+
+.shakingTree {
+    transform-origin: bottom center;
+    animation: shakeTree 10s linear infinite;
+}
+.active {
+    animation: leafFall 7s ease-in-out forwards;
+}
+@keyframes leafFall {
+    0% {top: var(--top);}
+    50% {rotate: 70deg;}
+    100% {top: 100%; rotate: 45deg;}
+}
+
+@keyframes shake {
+    0% {rotate: 0deg;}
+    25% {rotate: 30deg;}
+    75% {rotate: -30deg;}
+    100% {rotate: 0deg;}
+}
+@keyframes shakeTree {
+    0% {rotate: 0deg;}
+    25% {rotate: 0.2deg;}
+    75% {rotate: -0.2deg;}
+    100% {rotate: 0deg;}
+}
+
+#stars {
+    position: absolute;
+    width: 100%;
+    height: 40%;
+    /* background-color: red; */
+    z-index: -1;
+}
+#stars i:nth-child(1) {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: whitesmoke;
+    top: 5%;
+    left: 5%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+#stars i:nth-child(2) {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: whitesmoke;
+    top: 50%;
+    left: 53%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+#stars i:nth-child(3) {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: whitesmoke;
+    top: 25%;
+    left: 75%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+#stars i:nth-child(4) {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: whitesmoke;
+    top: 95%;
+    left: 35%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+#stars i:nth-child(5) {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: whitesmoke;
+    top: 15%;
+    left: 35%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+#stars i:nth-child(6) {
+    display: block;
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: whitesmoke;
+    top: 19%;
+    left: 39%;
+    border-radius: 100%;
+    filter: blur(2px);
+}
+
+#weather {
+    display: flex;
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+}
